@@ -6,8 +6,8 @@ You can save or symlink your `nix` script as `nix-shell`, which will make it beh
 Example:
 ```python3
 #!./nix-shell
-#!nix-shell -i python -p python3 python3Packages.conda
-import conda
+#!nix-shell -i python -p python3 python3Packages.scipy
+import scipy
 ...
 ```
 
