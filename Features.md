@@ -27,7 +27,7 @@ which gives us...
 ```
 $ cowsay "hello"
 bash: cowsay: command not found
-$ ln -s nix cowsay
+$ ln -s ./nix ./cowsay
 $ ./cowsay "hello"
  _______ 
 < hello >
