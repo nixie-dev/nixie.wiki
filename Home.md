@@ -1,3 +1,6 @@
-Nix-wrap has a few [tricks](https://github.com/thesola10/nix-wrap/wiki/Features) up its sleeve!
+Nixie has a few [tricks](https://github.com/thesola10/nixie/wiki/Features) up its sleeve!
 
-The project and wiki are works in progress, stay tuned!
+## Getting started
+
+Nixie can be installed onto an existing project, or it can be used to initialize a new project from scratch.
+
