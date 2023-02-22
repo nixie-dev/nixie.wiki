@@ -12,7 +12,7 @@ import scipy
 ```
 
 ## Command substitution
-If your project contains a `shell.nix` or `flake.nix` at its root, you can invoke the same `nix` script as the name of any command provided by your development environment, and it will be transparently installed and invoked as-is!
+If your project contains a `shell.nix` or `flake.nix` at its root, you can invoke the same `nix` script as the name of any command provided by your development environment, and it will launch that command!
 
 Example `shell.nix`
 ```nix
