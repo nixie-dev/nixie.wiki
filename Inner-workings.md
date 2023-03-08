@@ -20,7 +20,7 @@ If one of the `EXTRA_*` variables is empty, the corresponding option won't be pa
 In order to remain functionally compatible with the official `nix` command, the script performs a few checks [around here](https://github.com/nixie-dev/nixie/blob/master/builder/nixie/output/nix-wrapped.sh.in#L346)
 
 ### Retrieving the `nix` binary
-Next up on the list is figuring out if the user has Nix installed (`nix` exists in `$PATH` **and** 
+Next up on the list is figuring out if the user has Nix installed (`nix` exists in `$PATH` **and** the `/nix` directory exists at the system root)
 
 ## The sources and binaries derivations
 Please wait, this documentation page is still being written!
