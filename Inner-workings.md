@@ -21,7 +21,7 @@ If one of the `EXTRA_*` variables is empty, the corresponding option won't be pa
 In order to remain functionally compatible with the official `nix` command, the script performs a few checks [around here](https://github.com/nixie-dev/nixie/blob/master/builder/nixie/output/nix-wrapped.sh.in#L346):
 - Are we being run as `nix-shell` or another Nix subcommand? If so, unpack our channels into `.nixie/channels` before running
 - Are we being run as a shebang (`#!`)? If so, transform the `nix-shell` command to emulate official behavior.
-- Are we being run as an arbitrary command? If so, [run that command in the default develop shell](https://github.com/nixie-dev/nixie/wiki/Features).
+- Are we being run as an arbitrary command? If so, [run that command in the default develop shell](https://github.com/nixie-dev/nixie/wiki/Features#command-substitution).
 
 ### Retrieving the `nix` binary
 Next up on the list is figuring out if the user has Nix installed (`nix` exists in `$PATH` **and** the `/nix` directory exists at the system root)
