@@ -12,15 +12,25 @@ EXTRA_TRUSTED_PUBLIC_KEYS="(string to pass to the --extra-trusted-public-keys ni
 SOURCE_CACHE="nix-wrap.cachix.org"
 SOURCE_DERIVATION="(nix hash of sources derivation)"
 BINARIES_DERIVATION="(nix hash of binaries derivation)"
+NIXIE_VERSION="(optional, version of the nixie builder which created the script)"
 ```
 
 If one of the `EXTRA_*` variables is empty, the corresponding option won't be passed to Nix.
 
 ### Figuring out call context
-In order to remain functionally compatible with the official `nix` command, the script performs a few checks [around here](https://github.com/nixie-dev/nixie/blob/master/builder/nixie/output/nix-wrapped.sh.in#L346)
+In order to remain functionally compatible with the official `nix` command, the script performs a few checks [around here](https://github.com/nixie-dev/nixie/blob/master/builder/nixie/output/nix-wrapped.sh.in#L346):
+- Are we being run as `nix-shell` or another Nix subcommand? If so, unpack our channels into `.nixie/channels` before running
+- Are we being run as a shebang (`#!`)? If so, transform the `nix-shell` command to emulate official behavior.
+- Are we being run as an arbitrary command? If so, [run that command in the default develop shell](https://github.com/nixie-dev/nixie/wiki/Features).
 
 ### Retrieving the `nix` binary
 Next up on the list is figuring out if the user has Nix installed (`nix` exists in `$PATH` **and** the `/nix` directory exists at the system root)
 
 ## The sources and binaries derivations
-Please wait, this documentation page is still being written!
+In order to balance script size, launch speed and portability, the Nixie script relies on key derivations built by automated tasks in this repository:
+- `github:nixie-dev/nixie#static-bins`, the set of prebuilt static Nix binaries and the prebuilt `libfakedir.dylib`
+- `github:nixie-dev/nixie#sources`, the minimal set of configured source code required to build Nix on a target machine
+
+All resource files are at the root of the produced path, and are listed in a `filelist` file, which is used by the Nixie builder to retrieve and embed these resources offline if applicable.  
+If those resources aren't included, the script will attempt to retrieve them using the `/serve/(hash)/(file)` HTTPS endpoint provided by Cachix. If a custom server and/or custom derivations are specified, the script expects these derivations to be available at that endpoint.  
+> Example: `https://nix-wrap.cachix.org/jp64ns6j0g5vdc5s1l5zyfwaz476ibsi/nix.Linux.x86_64`
